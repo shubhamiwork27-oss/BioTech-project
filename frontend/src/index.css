@@ -1,0 +1,293 @@
+@import "tailwindcss";
+
+:root {
+  --bg-deep: #030712;
+  --bg-navy: #060d1f;
+  --panel-bg: rgba(9, 18, 38, 0.72);
+  --panel-bg-strong: rgba(8, 16, 34, 0.88);
+  --panel-border: rgba(56, 189, 248, 0.24);
+  --panel-border-bright: rgba(56, 189, 248, 0.55);
+  --cyan: #22d3ee;
+  --sky: #38bdf8;
+  --blue: #3b82f6;
+  --indigo: #818cf8;
+  --pink: #f43f5e;
+  --magenta: #ec4899;
+  --amber: #f59e0b;
+  --emerald: #10b981;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  --font-display: 'Space Grotesk', 'Rajdhani', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Futuristic subtle background atmosphere */
+.hud-backdrop {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  background:
+    radial-gradient(ellipse 65% 55% at 50% 42%, rgba(14, 116, 144, 0.22) 0%, rgba(15, 23, 42, 0.35) 45%, transparent 75%),
+    radial-gradient(circle at 12% 78%, rgba(56, 189, 248, 0.14) 0%, transparent 40%),
+    radial-gradient(circle at 88% 22%, rgba(59, 130, 246, 0.14) 0%, transparent 42%),
+    linear-gradient(180deg, #020611 0%, #050c1d 50%, #02050f 100%);
+}
+
+.hud-grid-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(circle at 50% 45%, black 30%, transparent 85%);
+  z-index: 0;
+}
+
+/* Glass HUD Panel */
+.hud-panel {
+  background: linear-gradient(160deg, rgba(13, 25, 51, 0.78) 0%, rgba(7, 14, 30, 0.76) 100%);
+  border: 1px solid var(--panel-border);
+  border-radius: 16px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow:
+    0 12px 34px -10px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(125, 211, 252, 0.14);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.hud-panel-interactive:hover {
+  border-color: var(--panel-border-bright);
+  box-shadow:
+    0 14px 36px -10px rgba(0, 0, 0, 0.8),
+    0 0 22px rgba(34, 211, 238, 0.14),
+    inset 0 1px 0 rgba(125, 211, 252, 0.25);
+}
+
+.hud-panel-active {
+  border-color: rgba(34, 211, 238, 0.75) !important;
+  box-shadow:
+    0 0 26px rgba(34, 211, 238, 0.24),
+    inset 0 0 18px rgba(34, 211, 238, 0.08) !important;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(6, 12, 26, 0.6);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.28);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.5);
+}
+
+/* Animations */
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes pulseSoft {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 8px rgba(244, 63, 94, 0.65));
+  }
+  14% {
+    transform: scale(1.13);
+    filter: drop-shadow(0 0 16px rgba(244, 63, 94, 0.95));
+  }
+  28% {
+    transform: scale(1.02);
+  }
+  42% {
+    transform: scale(1.09);
+    filter: drop-shadow(0 0 13px rgba(244, 63, 94, 0.85));
+  }
+  70% {
+    transform: scale(1);
+  }
+}
+
+@keyframes breathe {
+  0%, 100% {
+    transform: scale(0.97);
+    opacity: 0.85;
+  }
+  48% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes scanSweep {
+  0% {
+    transform: translateY(-10%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  85% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(420px);
+    opacity: 0;
+  }
+}
+
+@keyframes orbRing1 {
+  0% {
+    transform: rotateX(68deg) rotateY(22deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(68deg) rotateY(22deg) rotateZ(360deg);
+  }
+}
+
+@keyframes orbRing2 {
+  0% {
+    transform: rotateX(68deg) rotateY(-28deg) rotateZ(360deg);
+  }
+  100% {
+    transform: rotateX(68deg) rotateY(-28deg) rotateZ(0deg);
+  }
+}
+
+@keyframes eqBar {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 28s linear infinite;
+}
+
+.animate-spin-reverse {
+  animation: spinReverse 20s linear infinite;
+}
+
+.animate-heartbeat {
+  animation: heartbeat var(--beat-duration, 0.83s) ease-in-out infinite;
+  transform-origin: center;
+}
+
+.animate-breathe {
+  animation: breathe var(--breath-duration, 3.75s) ease-in-out infinite;
+  transform-origin: center;
+}
+
+.animate-float {
+  animation: floatSlow 4.5s ease-in-out infinite;
+}
+
+.animate-scan {
+  animation: scanSweep 3.8s ease-in-out infinite;
+}
+
+/* Range input futuristic styling */
+input[type='range'].hud-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.2);
+  outline: none;
+}
+
+input[type='range'].hud-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #22d3ee;
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.9);
+  cursor: pointer;
+  border: 2px solid #ecfeff;
+}
+
+input[type='range'].hud-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #22d3ee;
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.9);
+  cursor: pointer;
+  border: 2px solid #ecfeff;
+}
