@@ -5,130 +5,110 @@ export default function InsightsView({ scenario, telemetry, profile, onReturnToS
   const autonomicScore = Math.min(99, Math.max(12, Math.round((telemetry.adrenaline / 4.5) * 100)));
 
   return (
-    <div className="flex-1 px-4 sm:px-6 py-4 max-w-6xl w-full mx-auto flex flex-col gap-4 relative z-10">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="font-display text-xl sm:text-2xl font-bold text-white m-0">
-            Physiological Insights & Cascade Matrix
-          </h1>
-          <p className="text-xs sm:text-sm text-slate-400 mt-0.5 m-0">
-            Phase-by-phase breakdown for{' '}
-            <span className="text-cyan-300 font-medium">{scenario.title}</span> ({profile.age}y{' '}
-            {profile.sex}, {profile.fitness})
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={onReturnToSimulation}
-          className="px-4 py-1.5 rounded-full bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/45 text-cyan-200 text-xs font-medium cursor-pointer"
-        >
-          ← Back to Hologram HUD
-        </button>
-      </div>
-
-      {/* Top AI Summary Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="hud-panel p-4">
-          <div className="text-xs text-slate-400 uppercase tracking-wider">Primary Takeaway</div>
-          <p className="text-sm text-slate-100 leading-relaxed mt-2 mb-0">{scenario.insight}</p>
+    <div className="bj-subview">
+      <div style={{ maxWidth: 1220, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 14 }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
+          <div>
+            <h1 className="bj-display" style={{ margin: 0, fontSize: 22, color: '#f8fafc' }}>
+              Physiological Insights & Cascade Matrix
+            </h1>
+            <p style={{ margin: '3px 0 0', fontSize: 12.5, color: '#94a3b8' }}>
+              {scenario.title} ({profile.age}y {profile.sex}, {profile.fitness}) •{' '}
+              <span className="bj-demo-tag">SIMULATION PREVIEW</span>
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={onReturnToSimulation}
+            className="bj-chip-btn bj-chip-btn--active"
+            style={{ padding: '6px 14px', fontSize: 12 }}
+          >
+            ← Back to Command HUD
+          </button>
         </div>
 
-        <div className="hud-panel p-4">
-          <div className="text-xs text-slate-400 uppercase tracking-wider">
-            Autonomic Drive Balance
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 12 }}>
+          <div className="bj-panel" style={{ padding: 14 }}>
+            <div className="bj-mono" style={{ fontSize: 10, color: '#94a3b8' }}>PRIMARY TAKEAWAY</div>
+            <p style={{ margin: '8px 0 0', fontSize: 13, lineHeight: 1.5, color: '#e2e8f0' }}>
+              {scenario.insight}
+            </p>
           </div>
-          <div className="flex items-baseline justify-between mt-2">
-            <span className="font-display text-2xl font-bold text-amber-300 font-tabular">
-              {autonomicScore}% Sympathetic
-            </span>
-            <span className="text-xs text-cyan-300 font-tabular">
-              {100 - autonomicScore}% Parasympathetic
-            </span>
-          </div>
-          <div className="w-full h-2.5 rounded-full bg-cyan-500/25 overflow-hidden mt-3 flex">
-            <div
-              className="h-full bg-gradient-to-r from-amber-500 to-rose-500"
-              style={{ width: `${autonomicScore}%` }}
-            />
-          </div>
-        </div>
 
-        <div className="hud-panel p-4">
-          <div className="text-xs text-slate-400 uppercase tracking-wider">
-            Endocrine Triad (Current)
-          </div>
-          <div className="grid grid-cols-3 gap-2 mt-2.5 text-center">
-            <div className="rounded-lg bg-slate-900/70 p-2 border border-amber-400/25">
-              <div className="text-[10px] text-slate-400">Adrenaline</div>
-              <div className="font-display text-base font-bold text-amber-300 font-tabular">
-                {telemetry.adrenaline}x
-              </div>
+          <div className="bj-panel" style={{ padding: 14 }}>
+            <div className="bj-mono" style={{ fontSize: 10, color: '#94a3b8' }}>AUTONOMIC DRIVE BALANCE</div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginTop: 8 }}>
+              <span className="bj-display bj-mono" style={{ fontSize: 20, fontWeight: 700, color: '#fcd34d' }}>
+                {autonomicScore}% Sympathetic
+              </span>
+              <span className="bj-mono" style={{ fontSize: 11, color: '#7dd3fc' }}>
+                {100 - autonomicScore}% Parasympathetic
+              </span>
             </div>
-            <div className="rounded-lg bg-slate-900/70 p-2 border border-pink-400/25">
-              <div className="text-[10px] text-slate-400">Cortisol</div>
-              <div className="font-display text-base font-bold text-pink-300 font-tabular">
-                {telemetry.cortisol}x
-              </div>
+            <div style={{ width: '100%', height: 8, borderRadius: 999, background: 'rgba(34,211,238,0.2)', overflow: 'hidden', marginTop: 10 }}>
+              <div style={{ width: `${autonomicScore}%`, height: '100%', background: 'linear-gradient(90deg, #f59e0b, #f43f5e)' }} />
             </div>
-            <div className="rounded-lg bg-slate-900/70 p-2 border border-cyan-400/25">
-              <div className="text-[10px] text-slate-400">Dopamine</div>
-              <div className="font-display text-base font-bold text-cyan-300 font-tabular">
-                {telemetry.dopamine}x
-              </div>
+          </div>
+
+          <div className="bj-panel" style={{ padding: 14 }}>
+            <div className="bj-mono" style={{ fontSize: 10, color: '#94a3b8' }}>ENDOCRINE TRIAD</div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8, marginTop: 10, textAlign: 'center' }}>
+              {[
+                { label: 'Adrenaline', val: `${telemetry.adrenaline}x`, color: '#fcd34d' },
+                { label: 'Cortisol', val: `${telemetry.cortisol}x`, color: '#fda4af' },
+                { label: 'Dopamine', val: `${telemetry.dopamine}x`, color: '#67e8f9' },
+              ].map((h) => (
+                <div key={h.label} style={{ padding: 8, borderRadius: 8, background: 'rgba(4,10,22,0.75)', border: '1px solid rgba(56,189,248,0.18)' }}>
+                  <div style={{ fontSize: 10, color: '#94a3b8' }}>{h.label}</div>
+                  <div className="bj-mono" style={{ fontSize: 15, fontWeight: 700, color: h.color, marginTop: 2 }}>{h.val}</div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
-      </div>
 
-      {/* 4-Phase Trajectory Table */}
-      <div className="hud-panel p-4 overflow-x-auto">
-        <h2 className="font-display text-base font-semibold text-white mb-3 mt-0">
-          4-Phase Physiological Trajectory
-        </h2>
-        <table className="w-full text-left border-collapse text-xs sm:text-sm">
-          <thead>
-            <tr className="border-b border-sky-400/20 text-slate-400">
-              <th className="py-2 pr-4 font-medium">Phase</th>
-              <th className="py-2 px-3 font-medium">Heart Rate</th>
-              <th className="py-2 px-3 font-medium">Blood Pressure</th>
-              <th className="py-2 px-3 font-medium">Respiration</th>
-              <th className="py-2 px-3 font-medium">Core Temp</th>
-              <th className="py-2 px-3 font-medium">Adrenaline</th>
-              <th className="py-2 pl-3 font-medium">Focus / Stress</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-sky-400/10 font-tabular">
-            {PHASES.map((phase, idx) => {
-              const row = kfs[idx];
-              const isCurrent = telemetry.activePhaseId === phase.id;
-              return (
-                <tr
-                  key={phase.id}
-                  className={isCurrent ? 'bg-cyan-500/10 text-white' : 'text-slate-300'}
-                >
-                  <td className="py-2.5 pr-4 font-semibold">
-                    <span className="inline-flex items-center gap-2">
-                      {isCurrent && (
-                        <span className="w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_#f59e0b]" />
-                      )}
-                      {phase.label}
-                    </span>
-                  </td>
-                  <td className="py-2.5 px-3">{row.hr} BPM</td>
-                  <td className="py-2.5 px-3">
-                    {row.sbp}/{row.dbp} mmHg
-                  </td>
-                  <td className="py-2.5 px-3">{row.resp} /min</td>
-                  <td className="py-2.5 px-3">{row.temp.toFixed(1)}°C</td>
-                  <td className="py-2.5 px-3 text-amber-300">{row.adrenaline.toFixed(1)}x</td>
-                  <td className="py-2.5 pl-3">
-                    {row.focus}% / {row.stress}%
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+        <div className="bj-panel" style={{ padding: 16, overflowX: 'auto' }}>
+          <h2 className="bj-display" style={{ margin: '0 0 10px', fontSize: 15, color: '#f8fafc' }}>
+            4-Phase Physiological Trajectory
+          </h2>
+          <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: 12.5 }}>
+            <thead>
+              <tr style={{ borderBottom: '1px solid rgba(56,189,248,0.2)', color: '#94a3b8' }}>
+                <th style={{ padding: '8px 10px' }}>Phase</th>
+                <th style={{ padding: '8px 10px' }}>Heart Rate</th>
+                <th style={{ padding: '8px 10px' }}>Blood Pressure</th>
+                <th style={{ padding: '8px 10px' }}>Respiration</th>
+                <th style={{ padding: '8px 10px' }}>Core Temp</th>
+                <th style={{ padding: '8px 10px' }}>Adrenaline</th>
+                <th style={{ padding: '8px 10px' }}>Focus / Stress</th>
+              </tr>
+            </thead>
+            <tbody className="bj-mono">
+              {PHASES.map((phase, idx) => {
+                const row = kfs[idx];
+                const isCurrent = telemetry.activePhaseId === phase.id;
+                return (
+                  <tr
+                    key={phase.id}
+                    style={{
+                      borderBottom: '1px solid rgba(56,189,248,0.1)',
+                      background: isCurrent ? 'rgba(34,211,238,0.1)' : 'transparent',
+                      color: isCurrent ? '#f8fafc' : '#cbd5e1',
+                    }}
+                  >
+                    <td style={{ padding: '9px 10px', fontWeight: 600 }}>{phase.label}</td>
+                    <td style={{ padding: '9px 10px' }}>{row.hr} BPM</td>
+                    <td style={{ padding: '9px 10px' }}>{row.sbp}/{row.dbp} mmHg</td>
+                    <td style={{ padding: '9px 10px' }}>{row.resp} /min</td>
+                    <td style={{ padding: '9px 10px' }}>{row.temp.toFixed(1)}°C</td>
+                    <td style={{ padding: '9px 10px', color: '#fcd34d' }}>{row.adrenaline.toFixed(1)}x</td>
+                    <td style={{ padding: '9px 10px' }}>{row.focus}% / {row.stress}%</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   );

@@ -84,109 +84,120 @@ export default function AnatomyView({
   const detail = systemDetails[focusedSystem];
 
   return (
-    <div className="flex-1 px-4 sm:px-6 py-4 max-w-6xl w-full mx-auto flex flex-col gap-4 relative z-10">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="font-display text-xl sm:text-2xl font-bold text-white m-0">
-            Anatomical Systems Explorer
-          </h1>
-          <p className="text-xs sm:text-sm text-slate-400 mt-0.5 m-0">
-            Active Scenario: <span className="text-cyan-300 font-medium">{scenario.title}</span>
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={onReturnToSimulation}
-          className="px-4 py-1.5 rounded-full bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/45 text-cyan-200 text-xs font-medium cursor-pointer"
-        >
-          ← Back to Hologram HUD
-        </button>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        {/* System Selector List */}
-        <div className="lg:col-span-4 flex flex-col gap-2.5">
-          {BODY_SYSTEMS.map((sys) => {
-            const isSelected = focusedSystem === sys.id;
-            const isVisibleInHud = activeSystems.includes(sys.id);
-            return (
-              <div
-                key={sys.id}
-                className={`hud-panel p-3.5 flex items-center justify-between gap-3 cursor-pointer ${
-                  isSelected ? 'hud-panel-active' : 'hud-panel-interactive'
-                }`}
-                onClick={() => setFocusedSystem(sys.id)}
-              >
-                <div className="flex items-center gap-3">
-                  <span
-                    className="w-3 h-3 rounded-full shrink-0"
-                    style={{
-                      backgroundColor: sys.color,
-                      boxShadow: `0 0 10px ${sys.color}`,
-                    }}
-                  />
-                  <div>
-                    <div className="text-sm font-semibold text-white">{sys.label}</div>
-                    <div className="text-xs text-slate-400">{systemDetails[sys.id].status}</div>
-                  </div>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onToggleSystem(sys.id);
-                  }}
-                  className={`px-2.5 py-1 rounded-md text-[10px] font-semibold uppercase tracking-wider border cursor-pointer ${
-                    isVisibleInHud
-                      ? 'bg-emerald-500/15 border-emerald-400/40 text-emerald-300'
-                      : 'bg-slate-800/70 border-slate-700 text-slate-400'
-                  }`}
-                >
-                  {isVisibleInHud ? 'HUD ON' : 'HUD OFF'}
-                </button>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Detailed System Telemetry */}
-        <div className="lg:col-span-8 hud-panel p-5 flex flex-col gap-4">
-          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-sky-400/15 pb-3">
-            <div>
-              <span className="text-[11px] uppercase tracking-widest text-cyan-300 font-semibold">
-                System Telemetry
-              </span>
-              <h2 className="font-display text-lg sm:text-xl font-bold text-white mt-0.5 m-0">
-                {detail.title}
-              </h2>
-            </div>
-            <div className="flex gap-2">
-              <span className="px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/35 text-sky-200 text-xs font-semibold font-tabular">
-                {detail.primaryMetric}
-              </span>
-              <span className="px-3 py-1 rounded-full bg-slate-800/80 border border-slate-700 text-slate-200 text-xs font-tabular">
-                {detail.secondaryMetric}
-              </span>
-            </div>
+    <div className="bj-subview">
+      <div style={{ maxWidth: 1220, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 14 }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
+          <div>
+            <h1 className="bj-display" style={{ margin: 0, fontSize: 22, color: '#f8fafc' }}>
+              Anatomical Systems Explorer
+            </h1>
+            <p style={{ margin: '3px 0 0', fontSize: 12.5, color: '#94a3b8' }}>
+              Active Scenario: <span style={{ color: '#22d3ee' }}>{scenario.title}</span> •{' '}
+              <span className="bj-demo-tag">SIMULATION PREVIEW</span>
+            </p>
           </div>
 
-          <p className="text-sm text-slate-200 leading-relaxed bg-slate-900/60 border border-sky-400/15 rounded-xl p-3.5 m-0">
-            {detail.mechanism}
-          </p>
+          <button
+            type="button"
+            onClick={onReturnToSimulation}
+            className="bj-chip-btn bj-chip-btn--active"
+            style={{ padding: '6px 14px', fontSize: 12 }}
+          >
+            ← Back to Command HUD
+          </button>
+        </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {detail.biomarkers.map((bm) => (
-              <div
-                key={bm.label}
-                className="rounded-xl bg-slate-900/55 border border-sky-400/20 px-4 py-3 flex items-center justify-between"
-              >
-                <span className="text-xs text-slate-400">{bm.label}</span>
-                <span className="font-display text-base font-bold text-white font-tabular">
-                  {bm.value}
-                </span>
+        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(260px, 340px) minmax(0, 1fr)', gap: 14 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            {BODY_SYSTEMS.map((sys) => {
+              const isSelected = focusedSystem === sys.id;
+              const isVisible = activeSystems.includes(sys.id);
+              return (
+                <div
+                  key={sys.id}
+                  onClick={() => setFocusedSystem(sys.id)}
+                  className={`bj-panel ${isSelected ? 'bj-panel--active' : ''}`}
+                  style={{
+                    padding: '10px 12px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: 10,
+                    cursor: 'pointer',
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                    <span
+                      style={{
+                        width: 10,
+                        height: 10,
+                        borderRadius: '50%',
+                        background: sys.color,
+                        boxShadow: `0 0 8px ${sys.color}`,
+                      }}
+                    />
+                    <div>
+                      <div style={{ fontSize: 13, fontWeight: 600, color: '#f8fafc' }}>{sys.label}</div>
+                      <div style={{ fontSize: 11, color: '#94a3b8' }}>{systemDetails[sys.id].status}</div>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onToggleSystem(sys.id);
+                    }}
+                    className={`bj-chip-btn ${isVisible ? 'bj-chip-btn--active' : ''}`}
+                  >
+                    {isVisible ? '3D ON' : '3D OFF'}
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="bj-panel" style={{ padding: 18, display: 'flex', flexDirection: 'column', gap: 14 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 10, borderBottom: '1px solid rgba(56,189,248,0.16)', paddingBottom: 12 }}>
+              <div>
+                <div className="bj-mono" style={{ fontSize: 10, color: '#22d3ee', letterSpacing: '0.08em' }}>
+                  SYSTEM TELEMETRY
+                </div>
+                <h2 className="bj-display" style={{ margin: '4px 0 0', fontSize: 19, color: '#f8fafc' }}>
+                  {detail.title}
+                </h2>
               </div>
-            ))}
+              <div style={{ display: 'flex', gap: 8 }}>
+                <span className="bj-status-pill">{detail.primaryMetric}</span>
+                <span className="bj-status-pill">{detail.secondaryMetric}</span>
+              </div>
+            </div>
+
+            <p style={{ margin: 0, fontSize: 13, lineHeight: 1.55, color: '#cbd5e1', background: 'rgba(4,10,22,0.7)', padding: 12, borderRadius: 8, border: '1px solid rgba(56,189,248,0.14)' }}>
+              {detail.mechanism}
+            </p>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10 }}>
+              {detail.biomarkers.map((bm) => (
+                <div
+                  key={bm.label}
+                  style={{
+                    padding: '10px 12px',
+                    borderRadius: 8,
+                    border: '1px solid rgba(56,189,248,0.18)',
+                    background: 'rgba(6,13,28,0.7)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: 8,
+                  }}
+                >
+                  <span style={{ fontSize: 11.5, color: '#94a3b8' }}>{bm.label}</span>
+                  <span className="bj-mono" style={{ fontSize: 13.5, fontWeight: 700, color: '#f8fafc' }}>
+                    {bm.value}
+                  </span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>

@@ -2,20 +2,19 @@
 
 import { isValidElement, useCallback, useId, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { animate, useMotionValue, useMotionValueEvent, useReducedMotion } from 'motion/react';
-import { HugeiconsIcon } from '@hugeicons/react';
 import {
-  ArrowDown01Icon,
-  Attachment01Icon,
-  Calendar03Icon,
-  Cancel01Icon,
-  ChartLineData01Icon,
-  File02Icon,
-  Globe02Icon,
-  Mail01Icon,
-  Mic01Icon,
-  PlusSignIcon,
-  Tick02Icon
-} from '@hugeicons/core-free-icons';
+  LuCalendar,
+  LuCheck,
+  LuChevronDown,
+  LuFileText,
+  LuGlobe,
+  LuMail,
+  LuMic,
+  LuPaperclip,
+  LuPlus,
+  LuTrendingUp,
+  LuX
+} from 'react-icons/lu';
 import './PromptBar.css';
 
 const ARROW_UP = [12, 4, 19, 11, 12.35, 4.35, 12.35, 20, 11.65, 20, 11.65, 4.35, 5, 11];
@@ -29,14 +28,14 @@ const DEFAULT_SOURCES = [
     key: 'files',
     name: 'Photos & files',
     description: 'Upload from this device',
-    icon: Attachment01Icon,
+    icon: LuPaperclip,
     attach: true
   },
-  { key: 'web', name: 'Web search', description: 'Live results', icon: Globe02Icon },
-  { key: 'sales', name: 'Sales data', description: 'Revenue and churn', icon: ChartLineData01Icon },
-  { key: 'docs', name: 'Documents', description: 'Specs, notes, briefs', icon: File02Icon },
-  { key: 'mail', name: 'Mail', description: 'Read and draft mail', icon: Mail01Icon },
-  { key: 'calendar', name: 'Calendar', description: 'Events and availability', icon: Calendar03Icon }
+  { key: 'web', name: 'Web search', description: 'Live results', icon: LuGlobe },
+  { key: 'sales', name: 'Sales data', description: 'Revenue and churn', icon: LuTrendingUp },
+  { key: 'docs', name: 'Documents', description: 'Specs, notes, briefs', icon: LuFileText },
+  { key: 'mail', name: 'Mail', description: 'Read and draft mail', icon: LuMail },
+  { key: 'calendar', name: 'Calendar', description: 'Events and availability', icon: LuCalendar }
 ];
 const DEFAULT_COMMANDS = [
   { key: 'summarize', name: '/summarize', description: 'Digest the thread so far' },
@@ -67,8 +66,11 @@ const parseToken = draft => {
   return { kind: m[2] === '@' ? 'at' : 'slash', query: m[3].toLowerCase(), start: m.index + m[1].length };
 };
 
-const renderIcon = (icon, size) =>
-  isValidElement(icon) ? icon : <HugeiconsIcon icon={icon} size={size} strokeWidth={1.8} />;
+const renderIcon = (icon, size) => {
+  if (isValidElement(icon)) return icon;
+  const IconComp = icon;
+  return <IconComp size={size} strokeWidth={1.8} />;
+};
 
 const VERTEX = `#version 300 es
 out vec2 uv;
@@ -625,7 +627,7 @@ export default function PromptBar({
                     <>
                       <span className="prompt-bar__row-tag">{row.tag}</span>
                       <span className="prompt-bar__row-check" data-on={row.key === model?.key ? '' : undefined}>
-                        <HugeiconsIcon icon={Tick02Icon} size={13} strokeWidth={2.5} />
+                        <LuCheck size={13} strokeWidth={2.5} />
                       </span>
                     </>
                   ) : null}
@@ -659,7 +661,7 @@ export default function PromptBar({
           <div className="prompt-bar__chips">
             {attachments.map((file, i) => (
               <span key={`${file}-${i}`} className="prompt-bar__chip">
-                <HugeiconsIcon icon={File02Icon} size={12} strokeWidth={2} />
+                <LuFileText size={12} strokeWidth={2} />
                 <span className="prompt-bar__chip-name">{file}</span>
                 <button
                   type="button"
@@ -670,7 +672,7 @@ export default function PromptBar({
                     focusInput();
                   }}
                 >
-                  <HugeiconsIcon icon={Cancel01Icon} size={10} strokeWidth={2.5} />
+                  <LuX size={10} strokeWidth={2.5} />
                 </button>
               </span>
             ))}
@@ -715,7 +717,7 @@ export default function PromptBar({
               focusInput();
             }}
           >
-            <HugeiconsIcon icon={PlusSignIcon} size={20} strokeWidth={2} />
+            <LuPlus size={20} strokeWidth={2} />
           </button>
           {models.length > 0 ? (
             <button
@@ -738,7 +740,7 @@ export default function PromptBar({
               }}
             >
               <span>{model.name}</span>
-              <HugeiconsIcon icon={ArrowDown01Icon} size={14} strokeWidth={2} />
+              <LuChevronDown size={14} strokeWidth={2} />
             </button>
           ) : null}
           {efforts.length > 0 ? (
@@ -781,7 +783,7 @@ export default function PromptBar({
                   <i />
                 </span>
               ) : (
-                <HugeiconsIcon icon={Mic01Icon} size={19} strokeWidth={2} />
+                <LuMic size={19} strokeWidth={2} />
               )}
             </button>
           ) : null}

@@ -728,3 +728,35 @@ export function computeTelemetry(scenario, progress, intensity = 1.0, profile = 
     activePhaseId,
   };
 }
+
+/**
+ * Generates a 13-sample physiological timeline series across Start -> Initial Response -> Peak -> Recovery
+ * for direct binding with React Bits ActivityRibbon.
+ */
+export function buildTimelineSeries(scenario, intensity = 1.0, profile = DEFAULT_PROFILE) {
+  const samples = [
+    { progress: 0, label: 'Start (00:00)', phaseLabel: 'Start' },
+    { progress: 8, label: 'T+00:30', phaseLabel: 'Start' },
+    { progress: 17, label: 'T+01:00', phaseLabel: 'Initial Response' },
+    { progress: 25, label: 'T+01:30', phaseLabel: 'Initial Response' },
+    { progress: 34, label: 'Response (02:00)', phaseLabel: 'Initial Response' },
+    { progress: 45, label: 'T+02:45', phaseLabel: 'Initial Response' },
+    { progress: 56, label: 'T+03:30', phaseLabel: 'Peak Response' },
+    { progress: 68, label: 'Peak (04:15)', phaseLabel: 'Peak Response' },
+    { progress: 76, label: 'T+05:00', phaseLabel: 'Peak Response' },
+    { progress: 84, label: 'T+06:00', phaseLabel: 'Recovery' },
+    { progress: 92, label: 'T+07:30', phaseLabel: 'Recovery' },
+    { progress: 100, label: 'Recovery (09:00)', phaseLabel: 'Recovery' },
+  ];
+
+  return samples.map((pt) => {
+    const snap = computeTelemetry(scenario, pt.progress, intensity, profile);
+    return {
+      ...pt,
+      value: snap.hr,
+      adrenaline: snap.adrenaline,
+      temp: snap.temp,
+    };
+  });
+}
+

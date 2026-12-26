@@ -16,84 +16,75 @@ export default function HistoryView({
   );
 
   return (
-    <div className="flex-1 px-4 sm:px-6 py-4 max-w-6xl w-full mx-auto flex flex-col gap-4 relative z-10">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="font-display text-xl sm:text-2xl font-bold text-white m-0">
-            Simulation History Log
-          </h1>
-          <p className="text-xs sm:text-sm text-slate-400 mt-0.5 m-0">
-            Local browser session memory — reload any past biological simulation into the HUD.
-          </p>
+    <div className="bj-subview">
+      <div style={{ maxWidth: 1220, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 14 }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
+          <div>
+            <h1 className="bj-display" style={{ margin: 0, fontSize: 22, color: '#f8fafc' }}>
+              Simulation History Log
+            </h1>
+            <p style={{ margin: '3px 0 0', fontSize: 12.5, color: '#94a3b8' }}>
+              Local browser session memory — reload any past biological simulation into the HUD.
+            </p>
+          </div>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Filter simulations..."
+              className="bj-select"
+              style={{ width: 200 }}
+            />
+            <button
+              type="button"
+              onClick={onReturnToSimulation}
+              className="bj-chip-btn bj-chip-btn--active"
+              style={{ padding: '6px 14px', fontSize: 12 }}
+            >
+              ← Back to Command HUD
+            </button>
+          </div>
         </div>
 
-        <div className="flex items-center gap-2">
-          <input
-            type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Filter simulations..."
-            className="bg-slate-900/80 border border-sky-400/25 rounded-full px-3.5 py-1.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400"
-          />
-          <button
-            type="button"
-            onClick={onReturnToSimulation}
-            className="px-4 py-1.5 rounded-full bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/45 text-cyan-200 text-xs font-medium cursor-pointer"
-          >
-            ← Back to HUD
-          </button>
-        </div>
-      </div>
-
-      {filtered.length === 0 ? (
-        <div className="hud-panel p-8 text-center text-slate-400 text-sm">
-          No matching simulation runs found. Try running a new scenario from the Simulation tab.
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 12 }}>
           {filtered.map((entry) => {
             const peak = entry.scenario.keyframes[2];
             const isCurrent = entry.scenario.id === activeScenarioId;
             return (
               <div
                 key={entry.runId}
-                className={`hud-panel p-4 flex flex-col justify-between gap-3 ${
-                  isCurrent ? 'hud-panel-active' : 'hud-panel-interactive'
-                }`}
+                className={`bj-panel ${isCurrent ? 'bj-panel--active' : ''}`}
+                style={{ padding: 14, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 10 }}
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-cyan-300 font-semibold">
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                    <span className="bj-status-pill" style={{ color: '#22d3ee' }}>
                       {entry.scenario.category}
                     </span>
-                    <span className="text-[11px] text-slate-400 font-tabular">
+                    <span className="bj-mono" style={{ fontSize: 10.5, color: '#64748b' }}>
                       {entry.timestamp}
                     </span>
                   </div>
-
-                  <h3 className="font-display text-base font-bold text-white mt-2 mb-1">
+                  <h3 className="bj-display" style={{ margin: '10px 0 4px', fontSize: 15, color: '#f8fafc' }}>
                     {entry.scenario.title}
                   </h3>
-                  <p className="text-xs text-slate-400 line-clamp-2 m-0">
+                  <p style={{ margin: 0, fontSize: 12, color: '#94a3b8', lineHeight: 1.45 }}>
                     {entry.scenario.insight}
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-sky-400/15">
-                  <div className="flex items-center gap-3 text-xs font-tabular text-slate-200">
-                    <span>Peak {peak.hr} BPM</span>
-                    <span>•</span>
-                    <span>{peak.temp.toFixed(1)}°C</span>
-                    <span>•</span>
-                    <span className="text-amber-300">{peak.adrenaline.toFixed(1)}x ADR</span>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderTop: '1px solid rgba(56,189,248,0.14)', paddingTop: 10 }}>
+                  <div className="bj-mono" style={{ fontSize: 11, color: '#cbd5e1' }}>
+                    Peak {peak.hr} BPM • {peak.temp.toFixed(1)}°C • {peak.adrenaline.toFixed(1)}x ADR
                   </div>
-
-                  <div className="flex items-center gap-2">
+                  <div style={{ display: 'flex', gap: 6 }}>
                     {history.length > 1 && (
                       <button
                         type="button"
                         onClick={() => onDeleteHistoryItem(entry.runId)}
-                        className="px-2.5 py-1 rounded-lg bg-slate-800/80 hover:bg-rose-500/20 border border-slate-700 hover:border-rose-400/40 text-slate-300 hover:text-rose-200 text-xs cursor-pointer"
+                        className="bj-chip-btn"
                       >
                         Remove
                       </button>
@@ -101,7 +92,7 @@ export default function HistoryView({
                     <button
                       type="button"
                       onClick={() => onLoadScenario(entry.scenario)}
-                      className="px-3 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/45 text-cyan-200 text-xs font-medium cursor-pointer"
+                      className="bj-chip-btn bj-chip-btn--active"
                     >
                       {isCurrent ? 'Active' : 'Load Run'}
                     </button>
@@ -111,7 +102,7 @@ export default function HistoryView({
             );
           })}
         </div>
-      )}
+      </div>
     </div>
   );
 }
